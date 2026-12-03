@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="he">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>החליל של אליק</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* Layout: a tallit laid flat — embroidered atara band on top, stripe groups framing one centered column, fringe at the hem. */
+:root{
+  --wool:#fbfcfe; --cloth:#ffffff; --ink:#0f2350; --blue:#1d4fb8; --tekhelet:#2f7fd6;
+  --line:#c5d3ee; --mist:#e8eef9; --soft:#4a5d8a;
+  --display:"Frank Ruhl Libre","David","Times New Roman",serif;
+  --body:"Rubik","Arial Hebrew","Arial",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--wool);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  background-image:repeating-linear-gradient(0deg,rgba(29,79,184,.03) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(29,79,184,.03) 0 1px,transparent 1px 4px)}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tekhelet);outline-offset:3px}
+
+.atara{background:var(--blue);color:var(--cloth);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.13) 0 2px,transparent 2px 16px),repeating-linear-gradient(-45deg,rgba(255,255,255,.13) 0 2px,transparent 2px 16px);
+  border-bottom:4px double var(--cloth)}
+.atara-in{max-width:980px;margin:0 auto;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{min-width:0}
+.brand h1{font-family:var(--display);font-weight:900;font-size:clamp(1.7rem,6vw,3rem);line-height:1.1;margin:0;text-wrap:balance}
+.brand p{margin:4px 0 0;opacity:.9}
+.photo{flex:none;width:clamp(84px,22vw,128px);aspect-ratio:1;border-radius:50%;border:4px solid var(--cloth);background:var(--tekhelet);
+  display:grid;place-items:center;text-align:center;overflow:hidden;cursor:pointer;font-size:.72rem;line-height:1.25;padding:0;position:relative;color:var(--cloth)}
+.photo span{padding:8px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+.stripes{height:70px;background:linear-gradient(to bottom,transparent 0 10px,var(--blue) 10px 15px,transparent 15px 21px,var(--blue) 21px 47px,transparent 47px 53px,var(--blue) 53px 58px,transparent 58px 63px,var(--tekhelet) 63px 65px,transparent 65px)}
+.fringe{height:52px;background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 8px);
+  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+
+main{max-width:980px;margin:0 auto;padding-block:8px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{display:flex;flex-direction:column;gap:18px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,5vw,2.1rem);margin:0;text-wrap:balance}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.muted{color:var(--soft)}
+
+.btn{border:2px solid var(--blue);background:var(--cloth);color:var(--blue);border-radius:999px;padding:9px 20px;font-weight:500;cursor:pointer}
+.btn:hover{background:var(--mist)}
+.btn.solid{background:var(--blue);color:var(--cloth)}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* home */
+.home-flute{background:var(--cloth);border:2px solid var(--line);border-radius:18px;padding:10px}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.big{border:0;border-radius:22px;padding:30px 16px;cursor:pointer;font-family:var(--display);font-weight:900;font-size:clamp(1.7rem,7vw,2.8rem);line-height:1.1;
+  display:flex;flex-direction:column;align-items:center;gap:8px}
+.big small{font-family:var(--body);font-weight:400;font-size:1rem}
+.big.learn{background:var(--blue);color:var(--cloth)}
+.big.play{background:var(--cloth);color:var(--blue);box-shadow:inset 0 0 0 4px var(--blue)}
+.big:hover{filter:brightness(1.08)}
+@media (max-width:520px){.big2{grid-template-columns:1fr}}
+.seg{display:inline-flex;border:2px solid var(--blue);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:var(--cloth);color:var(--blue);padding:7px 16px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--blue);color:var(--cloth)}
+
+/* learn */
+.resume{background:var(--mist);border-radius:12px;padding:10px 14px}
+.note-card{background:var(--cloth);border:2px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:center}
+@media (max-width:640px){.note-card{grid-template-columns:1fr}}
+.note-id{text-align:center}
+.note-name{font-family:var(--display);font-weight:900;font-size:clamp(2.6rem,10vw,4rem);line-height:1;color:var(--blue)}
+.note-letter{direction:ltr;font-size:1.05rem;color:var(--soft)}
+.staff{width:100%;max-width:220px;margin:0 auto;display:block}
+.instr{width:100%;display:block}
+.tip{margin:0;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--cloth);color:var(--ink);border-radius:999px;padding:5px 13px;cursor:pointer;font-size:.95rem}
+.chip.seen{border-color:var(--tekhelet)}
+.chip.on,.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--cloth)}
+
+/* songs */
+.songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.song{text-align:start;border:2px solid var(--line);background:var(--cloth);border-radius:16px;padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.song:hover{border-color:var(--blue)}
+.song b{font-family:var(--display);font-size:1.3rem}
+.song.locked{background:transparent;border-style:dashed}
+.song .need{color:var(--blue);font-weight:500}
+.now{background:var(--cloth);border:2px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:2}
+@media (max-width:640px){.now{grid-template-columns:minmax(0,96px) minmax(0,1fr);padding:8px}}
+.now .note-name{font-size:clamp(1.5rem,6vw,2.3rem)}
+.seq{display:flex;flex-wrap:wrap;gap:6px 5px}
+.n{border:2px solid var(--line);background:var(--cloth);border-radius:10px;padding:6px 4px;text-align:center;cursor:pointer;min-width:calc(34px + var(--d)*18px);font-size:.95rem;color:var(--ink)}
+.n.rest{border-style:dashed;color:var(--soft);cursor:default}
+.n.cur{background:var(--blue);border-color:var(--blue);color:var(--cloth)}
+.n.done{background:var(--mist)}
+footer{text-align:center;color:var(--soft);font-size:.85rem;padding:6px 16px 0}
+</style>
+
+<div id="app" dir="rtl" lang="he">
+  <header class="atara"><div class="atara-in">
+    <div class="brand"><h1>החליל של אליק הצדיק</h1><p>לומדים תו אחרי תו, ומנגנים ניגונים חסידיים</p></div>
+    <label class="photo" title="לבחור תמונה של אליק ויעל">
+      <span id="photoHint">אליק ויעל<br>לוחצים כאן כדי לשים תמונה</span>
+      <img id="photoImg" alt="אליק ויעל" hidden>
+      <input type="file" id="photoFile" accept="image/*" aria-label="לבחור תמונה של אליק ויעל">
+    </label>
+  </div></header>
+  <div class="stripes" aria-hidden="true"></div>
+
+  <main>
+    <section id="v-home">
+      <div class="home-flute" id="homeFlute"></div>
+      <div class="big2">
+        <button class="big learn" id="goLearn">ללמוד<small id="learnSub">איך כל תו נראה ואיפה הוא בחליל</small></button>
+        <button class="big play" id="goPlay">לנגן שירים<small>ניגונים חסידיים, לפי התווים שבחרת</small></button>
+      </div>
+      <div class="row"><span class="muted">איזה חליל יש לך?</span>
+        <div class="seg" id="instrSeg">
+          <button id="instr-flute" data-i="flute">חליל צד</button><button id="instr-recorder" data-i="recorder">חלילית</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="v-learn" hidden>
+      <div class="bar"><h2 id="learnTitle">ללמוד</h2><button class="btn" data-home>לתפריט</button></div>
+      <div class="resume" id="resume" hidden></div>
+      <div class="note-card">
+        <div class="note-id">
+          <div class="note-name" id="lnName"></div>
+          <div class="note-letter" id="lnLetter"></div>
+          <div id="lnStaff"></div>
+        </div>
+        <div>
+          <div id="lnInstr"></div>
+          <p class="tip" id="lnTip"></p>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" id="lnPrev">הקודם</button>
+        <button class="btn solid" id="lnSound">להשמיע את התו</button>
+        <button class="btn solid" id="lnNext">הבא</button>
+        <button class="btn" id="lnRestart">מהתחלה</button>
+      </div>
+      <div class="chips" id="lnChips"></div>
+    </section>
+
+    <section id="v-play" hidden>
+      <div class="bar"><h2>לנגן שירים</h2><button class="btn" data-home>לתפריט</button></div>
+      <div>
+        <p class="muted" style="margin:0 0 8px">בוחרים איזה תווים רוצים, ומקבלים ניגונים שאפשר לנגן איתם:</p>
+        <div class="chips" id="knownChips"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="knAll">כל התווים</button>
+          <button class="btn" id="knLearned">רק מה שלמדתי</button>
+          <button class="btn" id="knNone">לנקות</button>
+        </div>
+      </div>
+      <h2 id="canTitle" style="font-size:1.3rem"></h2>
+      <div class="songs" id="songsCan"></div>
+      <p class="muted" id="needNote" style="margin:0" hidden></p>
+    </section>
+
+    <section id="v-song" hidden>
+      <div class="bar"><h2 id="sgTitle"></h2><button class="btn" id="sgBack">לרשימת השירים</button></div>
+      <div class="now">
+        <div class="note-id"><div class="note-name" id="sgName">—</div><div id="sgStaff"></div></div>
+        <div id="sgInstr"></div>
+      </div>
+      <div class="row">
+        <button class="btn solid" id="sgPlay">לנגן</button>
+        <button class="btn" id="sgStep">תו אחרי תו</button>
+        <button class="btn" id="sgReset">מההתחלה</button>
+        <label class="row" for="sgTempo" style="gap:6px">מהירות
+          <select id="sgTempo" class="btn" style="padding:7px 12px"><option value="0.85">לאט</option><option value="0.55" selected>רגיל</option><option value="0.36">מהר</option></select>
+        </label>
+      </div>
+      <div class="seq" id="sgSeq"></div>
+    </section>
+  </main>
+
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="fringe" aria-hidden="true"></div>
+</div>
+
+<script>
+/* ===== songs: traditional Hasidic melodies. Each token is NOTE:BEATS, R = rest ===== */
+const SONGS = [
+{title:'דוד מלך ישראל',notes:'C5:2 A4:2 C5:0.5 C5:0.5 C5:0.5 C5:0.5 A4:2 C5:2 D5:2 C5:1 Bb4:1 A4:1 G4:1 F4:0.5 F4:0.5 G4:0.5 G4:0.5 F4:0.5 F4:0.5 G4:1 F4:1 Bb4:1 A4:0.5 G4:0.5 A4:1 F4:0.5 F4:0.5 G4:0.5 G4:0.5 F4:0.5 F4:0.5 G4:1 F4:1 Bb4:1 A4:0.5 G4:0.5 F4:1'},
+{title:'יבנה המקדש',notes:'G4:0.5 E4:1 G4:0.5 F#4:0.5 E4:0.5 D4:1 D4:0.5 A4:0.5 G4:0.5 F#4:0.5 E4:1 E4:1 G4:0.5 E4:1 G4:0.5 F#4:0.5 E4:0.5 D4:1 D4:0.5 A4:0.5 G4:0.5 F#4:0.5 E4:1 E4:1 G4:0.5 E4:1 G4:0.5 F#4:0.5 E4:0.5 D4:1 D4:0.5 A4:0.5 G4:0.5 F#4:0.5 E4:1 E4:1 G4:0.5 E4:1 G4:0.5 F#4:0.5 E4:0.5 D4:1 D4:0.5 A4:0.5 G4:0.5 F#4:0.5 E4:1 E4:1 R:0.5 G4:1 G4:0.5 B4:1 A4:1 G4:1 B4:1 A4:2 R:0.5 A4:1 A4:0.5 B4:1 A4:1 G4:1 F#4:0.5 A4:0.5 G4:2 R:0.5 G4:1 G4:0.5 B4:1 A4:1 G4:1 B4:1 A4:2 R:0.5 A4:1 A4:0.5 B4:1 A4:1 G4:1 F#4:1 E4:2'},
+{title:'הבה נגילה',notes:'E4:1 E4:1.5 G#4:0.5 F4:0.5 E4:0.5 G#4:1 G#4:1.5 B4:0.5 A4:0.5 G#4:0.5 A4:1 A4:1.5 C5:0.5 B4:0.5 A4:0.5 G#4:1 F4:0.25 E4:0.25 F4:0.5 G#4:2 E4:1 E4:1.5 G#4:0.5 F4:0.5 E4:0.5 G#4:1 G#4:1.5 B4:0.5 A4:0.5 G#4:0.5 A4:1 A4:1.5 C5:0.5 B4:0.5 A4:0.5 G#4:1 F4:0.25 E4:0.25 F4:0.5 E4:2'},
+{title:'סימן טוב ומזל טוב',notes:'D4:0.5 G4:0.5 G4:0.5 G4:0.5 D4:0.5 G4:0.5 G4:0.5 G4:0.5 D4:0.5 G4:0.5 G4:0.5 G4:0.5 D4:0.5 G4:0.5 G4:0.5 G4:1 Bb4:0.5 Bb4:0.5 Bb4:0.5 G4:0.5 Bb4:0.5 Bb4:0.5 Bb4:0.5 G4:0.5 Bb4:0.5 Bb4:0.5 Bb4:0.5 G4:0.5 Bb4:0.5 Bb4:0.5 Bb4:1 C5:0.5 C5:0.5 C5:0.5 Bb4:0.5 C5:0.5 C5:0.5 C5:0.5 Bb4:0.5 C5:0.5 C5:0.5 C5:0.5 D5:0.5 Bb4:0.5 A4:0.5 G4:1 G4:1 C5:1 C5:1 Bb4:0.5 A4:0.5 G4:2 R:1.5 D4:0.5 G4:0.5 A4:0.5 Bb4:1 Bb4:1 Bb4:0.5 Bb4:0.5 C5:1 C5:1 Bb4:2 R:0.5 C5:1 Bb4:0.5 Bb4:0.5 A4:0.5 A4:0.5 G4:0.5 G4:2'},
+{title:'הנה מה טוב',notes:'E4:1 E4:1 E4:1 E4:1 Eb4:1 E4:1 A4:3 G4:3 F#4:1 E4:1 F#4:1 G4:2 F#4:1 E4:3 E4:3 E4:1 E4:1 E4:1 E4:1 Eb4:1 E4:1 A4:3 G4:3 F#4:1 E4:1 F#4:1 G4:2 F#4:1 E4:3 E4:3 B4:3 E5:3 D5:2 C5:1 B4:3 A4:1 G4:1 A4:1 B4:2 A4:1 G4:2 A4:1 B4:3 B4:3 E5:3 D5:2 C5:1 B4:3 A4:1 G4:1 A4:1 B4:2 A4:1 G4:3 E4:3'},
+{title:'הבאנו שלום עליכם',notes:'D4:0.5 G4:0.5 Bb4:0.5 D5:2 Bb4:1.5 A4:0.5 A4:1 G4:1 R:0.5 G4:0.5 Bb4:0.5 D5:0.5 G5:2 Eb5:1.5 D5:0.5 D5:1 C5:1 R:0.5 C5:0.5 D5:0.5 Eb5:0.5 D5:1.5 A4:0.5 D5:1.5 C5:0.5 C5:1 Bb4:1 R:0.5 A4:0.5 Bb4:0.5 C5:0.5 D5:1 D5:1 D5:1 D5:1 D5:0.75 C5:0.25 Bb4:0.5 C5:0.5 D5:0.5 D4:0.5 G4:0.5 Bb4:0.5 D5:2 Bb4:1.5 A4:0.5 A4:1 G4:1 R:0.5 G4:0.5 Bb4:0.5 D5:0.5 G5:2 Eb5:1.5 D5:0.5 D5:1 C5:1 R:0.5 C5:0.5 D5:0.5 Eb5:0.5 D5:1.5 A4:0.5 D5:1.5 C5:0.5 C5:1 Bb4:1 R:0.5 A4:0.5 Bb4:0.5 C5:0.5 D5:1 D5:1 D5:1 D5:1 D5:0.75 C5:0.25 Bb4:0.5 A4:0.5 G4:0.5'},
+{title:'ניגון רבי שמעלקא',notes:'D4:0.5 D4:0.25 D4:0.25 D4:0.5 D4:0.5 G4:0.5 G4:0.5 D4:1 G4:0.5 G4:0.5 D4:0.5 E4:0.5 F4:0.5 E4:0.5 D4:1 D4:0.5 D4:0.25 D4:0.25 D4:0.5 D4:0.5 G4:0.5 G4:0.5 D4:1 G4:0.5 F4:0.5 E4:0.5 F4:0.5 D4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:1 G4:1 R:0.5 Bb4:0.5 A4:0.5 G4:0.5 Bb4:0.5 A4:0.5 G4:0.5 Bb4:1 A4:0.5 G4:1 F4:1 F4:1 R:0.5 A4:0.5 G4:0.5 F4:0.5 A4:0.5 G4:0.5 F4:0.5 G4:2.5'},
+{title:'ניגון בעלז',notes:'G4:0.75 F#4:0.25 E4:0.5 E4:0.5 E4:0.5 E4:0.5 E4:0.5 E4:0.5 E4:0.5 A4:0.5 A4:0.5 G4:0.25 F#4:0.25 G4:1 G4:1 B4:0.75 A4:0.25 G4:0.5 G4:0.5 G4:0.5 G4:0.5 G4:0.5 G4:0.5 E4:0.5 A4:0.5 A4:0.5 G4:0.25 F#4:0.25 E4:1 E4:1 B4:0.5 A4:0.5 B4:0.5 A4:0.5 A4:0.5 G4:0.25 F#4:0.25 G4:1 G4:0.5 F#4:0.5 E4:0.5 A4:0.5 A4:0.5 G4:0.25 F#4:0.25 G4:1 B4:0.5 A4:0.5 B4:0.5 A4:0.5 A4:0.5 G4:0.25 F#4:0.25 G4:1 G4:0.25 F#4:0.25 E4:0.5 F#4:0.5 D4:0.5 E4:2'},
+{title:'משה אמת',notes:'G#4:0.75 F4:0.25 E4:0.5 E4:0.5 E4:0.5 E4:0.5 E4:1 G#4:0.5 A4:0.5 B4:0.5 C5:0.5 B4:0.5 A4:0.5 B4:1 G#4:0.75 F4:0.25 E4:0.5 E4:0.5 E4:0.5 E4:0.5 E4:1 G#4:0.5 A4:0.5 G#4:0.75 F4:0.25 F4:0.5 E4:1.5 G#4:1 A4:1 G#4:0.5 B4:0.5 A4:1 G#4:0.5 A4:0.5 B4:0.5 C5:0.5 B4:0.5 A4:0.5 B4:1 G#4:1 A4:1 G#4:0.5 B4:0.5 A4:1 G#4:0.5 A4:0.5 G#4:0.75 F4:0.25 F4:0.5 E4:1.5 C5:2 B4:2 A4:0.75 G#4:0.25 A4:0.75 G#4:0.25 A4:0.5 B4:0.5 C5:0.5 A4:0.5 C5:2 B4:2 A4:0.75 G#4:0.25 A4:0.5 B4:0.5 A4:0.5 G#4:1.5'},
+{title:'עוד ישמע',notes:'E4:0.5 D4:0.5 E4:0.5 F#4:0.5 G4:1 G4:0.75 G4:0.25 G4:0.5 F#4:0.5 G4:0.5 A4:0.5 G4:0.5 F#4:0.5 E4:1 E4:0.5 D4:0.5 E4:0.5 F#4:0.5 G4:1 G4:0.75 G4:0.25 G4:1 E4:0.5 G4:0.5 A4:2 E4:0.5 A4:1 A4:0.5 A4:1 A4:1 A4:1 G4:0.5 A4:0.5 B4:0.5 A4:0.5 G4:1 E4:0.5 G4:1 G4:0.5 G4:1 A4:1 G4:1 F#4:1 E4:1 R:1 G4:0.5 D4:0.5 G4:0.5 A4:0.5 B4:1 B4:0.75 B4:0.25 A4:1 B4:0.75 B4:0.25 A4:0.5 G4:1.5 G4:0.5 D4:0.5 G4:0.5 A4:0.5 B4:1 B4:0.75 B4:0.25 A4:0.5 A4:0.5 D5:0.5 C5:0.5 B4:2 G4:0.5 D4:0.5 G4:0.5 A4:0.5 B4:1 B4:0.75 B4:0.25 A4:1 B4:1 A4:0.5 G4:1.5 G4:0.5 A4:0.5 A4:0.5 G4:0.5 B4:0.5 A4:0.5 G4:0.5 F#4:0.5 E4:3'},
+{title:'ניגון הרבי מטריסק',notes:'E4:0.5 A4:0.25 A4:0.25 A4:0.25 A4:0.25 A4:0.25 C5:0.25 C5:0.25 E4:0.25 A4:1.5 E4:0.5 A4:0.25 A4:0.25 A4:0.25 A4:0.25 A4:0.25 C5:0.25 C5:0.25 E4:0.25 A4:1.5 E4:0.5 A4:0.25 A4:0.25 A4:0.25 A4:0.25 A4:0.25 D5:0.25 C5:0.25 B4:0.25 C5:2 C5:0.25 B4:0.25 C5:0.25 B4:0.25 C5:0.25 D5:0.25 C5:0.25 B4:0.25 A4:1.5 G4:0.5 C5:0.25 D5:0.25 E5:0.25 F5:0.25 E5:0.75 D5:0.25 D5:0.25 E5:0.25 D5:0.25 E5:0.25 D5:0.75 C5:0.25 C5:0.5 D5:0.5 C5:0.25 B4:0.25 A4:0.25 B4:0.25 C5:1 G5:1 C5:0.25 D5:0.25 E5:0.25 F5:0.25 E5:0.75 D5:0.25 D5:0.25 A4:0.25 A4:0.25 A4:0.25 A4:1 A4:0.25 C5:0.25 C5:0.25 A4:0.25 C5:0.25 D5:0.25 C5:0.25 B4:0.25 A4:1.5'},
+{title:'ישמחו השמים',notes:'G4:0.5 G4:0.5 D4:0.5 G4:0.5 Bb4:1 A4:1 G4:3 R:1 Bb4:0.5 Bb4:0.5 F4:0.5 Bb4:0.5 D5:1 C5:1 Bb4:3 R:1 D5:0.5 D5:0.5 Bb4:0.5 D5:0.5 F5:1 Eb5:0.5 D5:0.5 C5:2 G5:1.5 Bb4:0.5 D5:0.5 C5:0.5 C5:0.5 Bb4:0.5 Bb4:0.5 A4:0.5 A4:0.5 G4:0.5 G4:3 R:1 Bb4:0.5 C5:0.5 C5:0.5 Bb4:0.5 Bb4:2 Bb4:0.5 C5:0.5 C5:0.5 Bb4:0.5 Bb4:2 Bb4:0.5 C5:0.5 C5:0.5 Bb4:0.5 Bb4:0.5 A4:0.5 A4:0.5 G4:0.5 A4:0.5 Bb4:0.5 G4:2 R:1 D5:0.5 Eb5:0.5 Eb5:0.5 D5:0.5 D5:2 D5:0.5 Eb5:0.5 Eb5:0.5 D5:0.5 D5:2 D5:0.5 Eb5:0.5 Eb5:0.5 D5:0.5 D5:0.5 C5:0.5 C5:0.5 Bb4:0.5 D5:0.5 C5:0.5 Bb4:2 A4:1'}
+];
+
+/* ===== notes ===== */
+const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11}, LET='CDEFGAB', HEB={C:'דו',D:'רה',E:'מי',F:'פה',G:'סול',A:'לה',B:'סי'};
+const P=id=>{const m=/^([A-G])([#b]?)(\d)$/.exec(id);return{l:m[1],a:m[2],o:+m[3]}};
+const midi=id=>{const p=P(id);return 12*(p.o+1)+SEMI[p.l]+(p.a==='#'?1:p.a==='b'?-1:0)};
+const freq=id=>440*Math.pow(2,(midi(id)-69)/12);
+const heb=id=>{const p=P(id);return HEB[p.l]+(p.a==='#'?' דיאז':p.a==='b'?' במול':'')+(p.o>=5?' גבוה':'')};
+const letter=id=>{const p=P(id);return p.l+(p.a==='#'?'♯':p.a==='b'?'♭':'')};
+
+const ORDER=['B4','A4','G4','C5','D5','F4','E4','D4','F#4','Bb4','C4','G#4','C#5','Eb4','Eb5','E5','F5','F#5','G5','A5'];
+
+/* fingerings by MIDI number. flute keys: T L1 L2 L3 Gs R1 R2 R3 Eb Cs C ; recorder holes: T 1..7, "h" = half hole */
+const FL={60:'T L1 L2 L3 R1 R2 R3 Cs C',61:'T L1 L2 L3 R1 R2 R3 Cs',62:'T L1 L2 L3 R1 R2 R3',63:'T L1 L2 L3 R1 R2 R3 Eb',64:'T L1 L2 L3 R1 R2 Eb',65:'T L1 L2 L3 R1 Eb',66:'T L1 L2 L3 R3 Eb',67:'T L1 L2 L3 Eb',68:'T L1 L2 L3 Gs Eb',69:'T L1 L2 Eb',70:'T L1 R1 Eb',71:'T L1 Eb',72:'L1 Eb',73:'Eb',74:'T L2 L3 R1 R2 R3',75:'T L2 L3 R1 R2 R3 Eb'};
+for(let m=76;m<=81;m++)FL[m]=FL[m-12];
+const RC={60:'T 1 2 3 4 5 6 7',61:'T 1 2 3 4 5 6 7h',62:'T 1 2 3 4 5 6',63:'T 1 2 3 4 5 6h',64:'T 1 2 3 4 5',65:'T 1 2 3 4 6 7',66:'T 1 2 3 5 6',67:'T 1 2 3',68:'T 1 2 4 5 6h',69:'T 1 2',70:'T 1 3 4',71:'T 1',72:'T 2',73:'1 2',74:'2',75:'2 3 4 5 6',76:'Th 1 2 3 4 5',77:'Th 1 2 3 4 6',78:'Th 1 2 3 5',79:'Th 1 2 3',80:'Th 1 2 4',81:'Th 1 2'};
+
+/* ===== storage ===== */
+const KEY='elik-flute-v1';
+let S={instr:'flute',idx:{flute:0,recorder:0},seen:{flute:0,recorder:0},visits:0,known:null,photo:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+/* ===== drawings ===== */
+const C={blue:'#1d4fb8',ink:'#0f2350',line:'#c5d3ee',mist:'#e8eef9',white:'#ffffff',soft:'#4a5d8a'};
+function hole(x,y,r,state,rx){ // state: 0 open, 1 closed, .5 half
+  const shape=rx?`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${r}"`:`<circle cx="${x}" cy="${y}" r="${r}"`;
+  let s=`${shape} fill="${state===1?C.blue:C.white}" stroke="${C.ink}" stroke-width="2.5"/>`;
+  if(state===.5)s+=`<path d="M${x} ${y-r} A${r} ${r} 0 0 0 ${x} ${y+r} Z" fill="${C.blue}"/>`;
+  return s;
+}
+const lbl=(x,y,t,size)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${size||13}" fill="${C.soft}" font-family="Rubik,Arial,sans-serif">${t}</text>`;
+function drawFlute(fing){
+  const on=new Set((fing||'').split(' ')),k=n=>on.has(n)?1:0;
+  return `<svg class="instr" viewBox="0 0 640 150" role="img" aria-label="ציור של חליל צד"><defs><linearGradient id="tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="${C.mist}"/><stop offset="1" stop-color="${C.line}"/></linearGradient></defs>
+  <rect x="8" y="52" width="624" height="26" rx="6" fill="url(#tube)" stroke="${C.ink}" stroke-width="2.5"/>
+  <rect x="8" y="50" width="16" height="30" rx="4" fill="${C.line}" stroke="${C.ink}" stroke-width="2.5"/>
+  <line x1="178" y1="50" x2="178" y2="80" stroke="${C.ink}" stroke-width="3"/><line x1="186" y1="50" x2="186" y2="80" stroke="${C.ink}" stroke-width="3"/>
+  <line x1="516" y1="50" x2="516" y2="80" stroke="${C.ink}" stroke-width="3"/>
+  <ellipse cx="92" cy="65" rx="30" ry="17" fill="${C.white}" stroke="${C.ink}" stroke-width="2.5"/><ellipse cx="92" cy="65" rx="9" ry="6" fill="${C.ink}"/>
+  ${lbl(92,104,'כאן נושפים')}
+  ${hole(232,65,14,k('L1'))}${hole(278,65,14,k('L2'))}${hole(324,65,14,k('L3'))}
+  ${hole(354,32,8,k('Gs'),13)}
+  ${hole(398,65,14,k('R1'))}${hole(444,65,14,k('R2'))}${hole(490,65,14,k('R3'))}
+  ${hole(542,96,8,k('Eb'),14)}${hole(566,65,11,k('Cs'))}${hole(600,65,11,k('C'))}
+  ${hole(214,104,9,k('T'),15)}
+  ${lbl(214,132,'אגודל')}${lbl(292,132,'יד שמאל')}${lbl(354,16,'זרת שמאל',11)}${lbl(444,104,'יד ימין')}${lbl(560,126,'זרת ימין')}
+  </svg>`;
+}
+function drawRecorder(fing){
+  const st={};(fing||'').split(' ').forEach(t=>{if(t)st[t.replace('h','')]=t.endsWith('h')?.5:1});
+  const k=n=>st[n]||0,xs=[212,258,304,372,418,464,520];
+  return `<svg class="instr" viewBox="0 0 640 150" role="img" aria-label="ציור של חלילית"><defs><linearGradient id="tubeR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="${C.mist}"/><stop offset="1" stop-color="${C.line}"/></linearGradient></defs>
+  <path d="M10 62 Q40 44 96 42 L150 40 L150 90 L96 88 Q40 86 10 70 Z" fill="url(#tubeR)" stroke="${C.ink}" stroke-width="2.5"/>
+  <rect x="104" y="46" width="22" height="9" rx="2" fill="${C.ink}"/>
+  <rect x="150" y="44" width="400" height="42" rx="6" fill="url(#tubeR)" stroke="${C.ink}" stroke-width="2.5"/>
+  <path d="M550 42 L600 40 Q632 40 632 34 L632 96 Q632 90 600 90 L550 88 Z" fill="url(#tubeR)" stroke="${C.ink}" stroke-width="2.5"/>
+  <line x1="162" y1="44" x2="162" y2="86" stroke="${C.ink}" stroke-width="3"/><line x1="494" y1="44" x2="494" y2="86" stroke="${C.ink}" stroke-width="3"/>
+  ${xs.map((x,i)=>hole(x,65,i>4?10:12,k(String(i+1)))).join('')}
+  ${hole(190,112,11,k('T'))}
+  ${lbl(60,112,'כאן נושפים')}${lbl(190,142,'אגודל, מאחור')}${lbl(258,112,'יד שמאל')}${lbl(446,112,'יד ימין')}
+  </svg>`;
+}
+const fingering=id=>(S.instr==='flute'?FL:RC)[midi(id)];
+const drawInstr=id=>S.instr==='flute'?drawFlute(id?fingering(id):''):drawRecorder(id?fingering(id):'');
+
+function drawStaff(id){
+  let note='';
+  if(id){const p=P(id),step=(p.o-4)*7+LET.indexOf(p.l)-2,y=92-step*7,x=118;
+    if(step<=-2)note+=`<line x1="${x-17}" y1="106" x2="${x+17}" y2="106" stroke="${C.ink}" stroke-width="2"/>`;
+    if(step>=10)note+=`<line x1="${x-17}" y1="22" x2="${x+17}" y2="22" stroke="${C.ink}" stroke-width="2"/>`;
+    note+=`<ellipse cx="${x}" cy="${y}" rx="9.5" ry="6.8" transform="rotate(-18 ${x} ${y})" fill="${C.blue}"/>`;
+    note+=step<4?`<line x1="${x+8.6}" y1="${y-2}" x2="${x+8.6}" y2="${y-42}" stroke="${C.blue}" stroke-width="2.5"/>`:`<line x1="${x-8.6}" y1="${y+2}" x2="${x-8.6}" y2="${y+42}" stroke="${C.blue}" stroke-width="2.5"/>`;
+    if(p.a)note+=`<text x="${x-28}" y="${y+7}" font-size="24" fill="${C.blue}" text-anchor="middle">${p.a==='#'?'♯':'♭'}</text>`;
+  }
+  return `<svg class="staff" viewBox="0 0 180 140" direction="ltr" role="img" aria-label="${id?'התו '+heb(id)+' על החמשה':'חמשה'}">
+  ${[36,50,64,78,92].map(y=>`<line x1="6" y1="${y}" x2="174" y2="${y}" stroke="${C.ink}" stroke-width="1.6"/>`).join('')}
+  <text x="10" y="98" font-size="78" fill="${C.ink}" font-family="'Noto Music','Apple Symbols','Segoe UI Symbol',serif">𝄞</text>${note}</svg>`;
+}
+
+/* ===== sound ===== */
+let ac;
+function tone(id,sec){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    const t=ac.currentTime,g=ac.createGain(),f=freq(id);g.connect(ac.destination);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.05);g.gain.setValueAtTime(.28,Math.max(t+.06,t+sec-.09));g.gain.linearRampToValueAtTime(0,t+sec);
+    [[1,'sine',1],[2,'sine',.22],[3,'triangle',.06]].forEach(([m,type,v])=>{const o=ac.createOscillator(),og=ac.createGain();o.type=type;o.frequency.value=f*m;og.gain.value=v;o.connect(og);og.connect(g);o.start(t);o.stop(t+sec+.02)});
+  }catch(e){}
+}
+
+/* ===== views ===== */
+function show(v){stopSong();['home','learn','play','song'].forEach(n=>$('v-'+n).hidden=n!==v);window.scrollTo(0,0)}
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{renderHome();show('home')});
+
+function renderHome(){
+  $('homeFlute').innerHTML=drawInstr(null);
+  document.querySelectorAll('#instrSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===S.instr));
+  const i=S.idx[S.instr];
+  $('learnSub').textContent=S.visits&&i>0?'ממשיכים מהתו '+heb(ORDER[i]):'איך כל תו נראה ואיפה הוא בחליל';
+}
+document.querySelectorAll('#instrSeg button').forEach(b=>b.onclick=()=>{S.instr=b.dataset.i;save();renderHome()});
+
+/* learn */
+function tipFor(id){
+  const m=midi(id),f=fingering(id);
+  if(S.instr==='flute'){
+    if(m>=76)return 'אותן אצבעות כמו '+heb(ORDER.find(o=>midi(o)===m-12)||id)+' הנמוך, רק נושפים אוויר מהיר יותר.';
+    if(m===74)return 'שימו לב: האצבע הראשונה של יד שמאל מתרוממת.';
+    if(m===60)return 'הזרת של יד ימין לוחצת על שני המנופים הרחוקים. זה תו קשה, לא נורא אם הוא לא יוצא מיד.';
+    return 'עיגול כחול הוא מקש שלוחצים עליו. עיגול לבן נשאר פתוח.';
+  }
+  if(f.includes('h'))return 'חצי עיגול כחול: מכסים רק חצי מהחור.';
+  if(m<=62)return 'נושפים בעדינות, כמו לומר "דוּ". בתווים הנמוכים צריך לכסות כל חור עד הסוף.';
+  return 'עיגול כחול הוא חור שמכסים באצבע. עיגול לבן נשאר פתוח.';
+}
+function renderLearn(){
+  const i=S.idx[S.instr],id=ORDER[i];
+  S.seen[S.instr]=Math.max(S.seen[S.instr]||0,i);save();
+  $('learnTitle').textContent='תו '+(i+1)+' מתוך '+ORDER.length;
+  $('lnName').textContent=heb(id);$('lnLetter').textContent=letter(id);
+  $('lnStaff').innerHTML=drawStaff(id);$('lnInstr').innerHTML=drawInstr(id);$('lnTip').textContent=tipFor(id);
+  $('lnPrev').disabled=i===0;$('lnNext').disabled=i===ORDER.length-1;
+  $('lnChips').innerHTML=ORDER.map((n,j)=>`<button class="chip${j===i?' on':j<=S.seen[S.instr]?' seen':''}" data-j="${j}">${heb(n)}</button>`).join('');
+}
+$('lnChips').onclick=e=>{const b=e.target.closest('[data-j]');if(b){S.idx[S.instr]=+b.dataset.j;$('resume').hidden=true;renderLearn();tone(ORDER[+b.dataset.j],.8)}};
+const move=d=>{S.idx[S.instr]=Math.min(ORDER.length-1,Math.max(0,S.idx[S.instr]+d));$('resume').hidden=true;renderLearn();tone(ORDER[S.idx[S.instr]],.8)};
+$('lnPrev').onclick=()=>move(-1);$('lnNext').onclick=()=>move(1);
+$('lnSound').onclick=()=>tone(ORDER[S.idx[S.instr]],1.2);
+$('lnRestart').onclick=()=>{S.idx[S.instr]=0;$('resume').hidden=true;renderLearn()};
+$('goLearn').onclick=()=>{
+  const i=S.idx[S.instr],back=S.visits>0&&i>0;
+  S.visits=(S.visits||0)+1;save();
+  $('resume').hidden=!back;if(back)$('resume').textContent='ברוך שובך! עצרת בתו '+heb(ORDER[i])+', אז ממשיכים מכאן.';
+  renderLearn();show('learn');
+};
+
+/* songs */
+SONGS.forEach(s=>{s.seq=s.notes.trim().split(/\s+/).map(t=>{const[a,b]=t.split(':');return{id:a==='R'?null:a,d:+b||1}});
+  s.set=[...new Set(s.seq.filter(n=>n.id).map(n=>midi(n.id)))].sort((a,b)=>a-b);s.first={};s.seq.forEach(n=>{if(n.id&&!s.first[midi(n.id)])s.first[midi(n.id)]=n.id})});
+const ALL={};ORDER.forEach(id=>ALL[midi(id)]=id);SONGS.forEach(s=>Object.assign(ALL,{...s.first,...ALL}));
+const ALLM=Object.keys(ALL).map(Number).sort((a,b)=>a-b);
+if(!Array.isArray(S.known))S.known=ALLM.slice();
+function renderPlay(){
+  const kn=new Set(S.known);
+  $('knownChips').innerHTML=ALLM.map(m=>`<button class="chip" aria-pressed="${kn.has(m)}" data-m="${m}">${heb(ALL[m])}</button>`).join('');
+  const can=[],need=[];
+  SONGS.forEach((s,i)=>{const miss=s.set.filter(m=>!kn.has(m));(miss.length?need:can).push({s,i,miss})});
+  need.sort((a,b)=>a.miss.length-b.miss.length);can.sort((a,b)=>a.s.set.length-b.s.set.length);
+  const card=({s,i,miss})=>`<button class="song${miss.length?' locked':''}" data-s="${i}"><b>${s.title}</b><span class="muted">${s.set.length} תווים שונים: ${s.set.map(m=>heb(ALL[m])).join(', ')}</span>${miss.length?`<span class="need">חסר: ${miss.map(m=>heb(ALL[m])).join(', ')}</span>`:''}</button>`;
+  $('canTitle').textContent=can.length?'ניגונים לתווים שבחרת ('+can.length+')':'עוד אין ניגון שמתאים רק לתווים האלה.';
+  $('songsCan').innerHTML=can.map(card).join('');
+  $('needNote').hidden=!need.length;
+  if(need.length){const nx=need[0];$('needNote').textContent=(need.length===1?'ניגון אחד מחכה':need.length+' ניגונים מחכים')+' לתווים נוספים. הכי קרוב: אם מוסיפים '+nx.miss.map(m=>heb(ALL[m])).join(' ו')+' אפשר לנגן את "'+nx.s.title+'".'}
+}
+$('knownChips').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=+b.dataset.m,i=S.known.indexOf(m);i<0?S.known.push(m):S.known.splice(i,1);save();renderPlay()};
+$('knAll').onclick=()=>{S.known=ALLM.slice();save();renderPlay()};
+$('knNone').onclick=()=>{S.known=[];save();renderPlay()};
+$('knLearned').onclick=()=>{S.known=ORDER.slice(0,(S.seen[S.instr]||0)+1).map(midi);save();renderPlay()};
+$('goPlay').onclick=()=>{renderPlay();show('play')};
+$('songsCan').onclick=e=>{const b=e.target.closest('[data-s]');if(b)openSong(+b.dataset.s)};
+
+let cur=null,pos=-1,timer=null;
+function openSong(i){
+  cur=SONGS[i];show('song');pos=-1;
+  $('sgTitle').textContent=cur.title;
+  $('sgSeq').innerHTML=cur.seq.map((n,j)=>`<button class="n${n.id?'':' rest'}" style="--d:${n.d}" data-j="${j}">${n.id?heb(n.id):'שקט'}</button>`).join('');
+  mark();
+}
+function mark(){
+  [...$('sgSeq').children].forEach((el,j)=>{el.classList.toggle('cur',j===pos);el.classList.toggle('done',j<pos)});
+  const n=cur&&cur.seq[pos],id=n&&n.id;
+  $('sgName').textContent=id?heb(id):pos<0?'מוכנים?':'שקט';
+  $('sgStaff').innerHTML=drawStaff(id||null);$('sgInstr').innerHTML=drawInstr(id||null);
+  const el=$('sgSeq').children[pos];if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});
+}
+function stopSong(){clearTimeout(timer);timer=null;if($('sgPlay'))$('sgPlay').textContent='לנגן'}
+function tick(){
+  pos++;if(!cur||pos>=cur.seq.length){pos=-1;stopSong();mark();return}
+  const n=cur.seq[pos],beat=+$('sgTempo').value;mark();
+  if(n.id)tone(n.id,n.d*beat*.94);
+  timer=setTimeout(tick,n.d*beat*1000);
+}
+$('sgPlay').onclick=()=>{if(timer){stopSong();return}$('sgPlay').textContent='לעצור';tick()};
+$('sgStep').onclick=()=>{stopSong();pos=pos+1>=cur.seq.length?0:pos+1;mark();const n=cur.seq[pos];if(n.id)tone(n.id,.9)};
+$('sgReset').onclick=()=>{stopSong();pos=-1;mark()};
+$('sgSeq').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;stopSong();pos=+b.dataset.j;mark();const n=cur.seq[pos];if(n.id)tone(n.id,.9)};
+$('sgBack').onclick=()=>{renderPlay();show('play')};
+
+/* photo of Elik and Yael: chosen from the device, kept in this browser only */
+function showPhoto(){const has=!!S.photo;$('photoImg').hidden=!has;$('photoHint').hidden=has;if(has)$('photoImg').src=S.photo}
+$('photoFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,360/Math.min(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.photo=c.toDataURL('image/jpeg',.82);save();showPhoto()};im.src=r.result};
+  r.readAsDataURL(f)};
+
+showPhoto();renderHome();
+</script>
